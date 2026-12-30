@@ -7,12 +7,20 @@ export async function publishJSON<T>(
     value: T,
 ): Promise<void> {
     const bufferJSONValue = Buffer.from(JSON.stringify(value));
-    ch.publish(
-        exchange,
-        routingKey,
-        bufferJSONValue,
-        {
-            contentType: "application/json",
-        },
-    )
+
+    return new Promise((resolve, reject) => {
+        ch.publish(
+            exchange,
+            routingKey,
+            bufferJSONValue,
+            { contentType: "application/json" },
+            (err) => {
+                if (err !== null) {
+                    reject(new Error("Message was NACKed by the broker"));
+                } else {
+                    resolve();
+                }
+            },
+        );
+    });
 }
