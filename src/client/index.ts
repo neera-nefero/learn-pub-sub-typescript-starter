@@ -54,14 +54,14 @@ async function main() {
       try {
         commandSpawn(gameState, words);
       } catch (err) {
-        console.log(err);
+        console.log((err as Error).message);
       }
     } else if (command === "move") {
       try {
         commandMove(gameState, words);
         console.log("Move command worked!");
       } catch (err) {
-        console.log(err);
+        console.log((err as Error).message);
       }
     } else if (command === "status") {
       await commandStatus(gameState);
