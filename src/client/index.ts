@@ -45,6 +45,7 @@ async function main() {
 
   const gameState = new GameState(userName);
 
+  // REPL
   while (true) {
     const words = await getInput();
     if (words.length === 0) continue;
