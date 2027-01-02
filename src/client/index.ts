@@ -12,6 +12,8 @@ import { commandMove } from "../internal/gamelogic/move.js";
 import { declareAndBind } from "../internal/pubsub/consume.js";
 import { ExchangePerilDirect, PauseKey } from "../internal/routing/routing.js";
 import { SimpleQueueType } from "../internal/pubsub/consume.js";
+import { subscribeJSON } from "../internal/pubsub/subscribe.js";
+import { handlerPause } from "./handlers.js";
 
 
 async function main() {
@@ -35,15 +37,16 @@ async function main() {
   );
 
   const userName = await clientWelcome();
-  await declareAndBind(
+  const gameState = new GameState(userName);
+
+  await subscribeJSON(
     conn,
     ExchangePerilDirect,
     `${PauseKey}.${userName}`,
     PauseKey,
-    SimpleQueueType.Transient
+    SimpleQueueType.Transient,
+    handlerPause(gameState),
   );
-
-  const gameState = new GameState(userName);
 
   // REPL
   while (true) {
